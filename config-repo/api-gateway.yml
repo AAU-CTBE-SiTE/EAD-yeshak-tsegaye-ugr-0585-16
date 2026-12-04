@@ -20,6 +20,11 @@ spring:
               predicates:
                 - Path=/orders/**,/orders
 
+            - id: ai-service-route
+              uri: lb://ai-service
+              predicates:
+                - Path=/ai/**
+
 eureka:
   client:
     register-with-eureka: true
