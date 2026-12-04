@@ -25,6 +25,12 @@ spring:
               predicates:
                 - Path=/ai/**
 
+            - id: reporting-service-route
+              uri: lb://reporting-service
+              predicates:
+                - Path=/reports/**
+
+
 eureka:
   client:
     register-with-eureka: true
