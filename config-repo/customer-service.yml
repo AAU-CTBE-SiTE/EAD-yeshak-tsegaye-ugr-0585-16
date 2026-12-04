@@ -7,10 +7,6 @@ spring:
   mongodb:
     uri: mongodb://127.0.0.1:27017/customer_db
 
-order:
-  service:
-    url: http://localhost:8082
-
 eureka:
   client:
     register-with-eureka: true
