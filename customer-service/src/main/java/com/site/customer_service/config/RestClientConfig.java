@@ -1,6 +1,7 @@
 package com.site.customer_service.config;
 
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.client.RestClient;
@@ -9,12 +10,18 @@ import org.springframework.web.client.RestClient;
 public class RestClientConfig {
 
     @Bean
+    @LoadBalanced
+    public RestClient.Builder loadBalancedRestClientBuilder() {
+        return RestClient.builder();
+    }
+
+    @Bean
     public RestClient orderRestClient(
-            RestClient.Builder builder,
-            @Value("${order.service.url}") String orderServiceUrl) {
+            @Qualifier("loadBalancedRestClientBuilder")
+            RestClient.Builder builder) {
 
         return builder
-                .baseUrl(orderServiceUrl)
+                .baseUrl("http://order-service")
                 .build();
     }
 }
