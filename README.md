@@ -97,3 +97,31 @@ These are integration smoke tests; they do not replace comprehensive CRUD, error
 ## GitHub Branch
 
 `lab-10-cloud-infrastructure-ai`
+## Quality and Build Notes
+
+The root `pom.xml` is a legacy JDBC lab and intentionally remains unchanged.
+For Lab 10, use the separate `lab10-pom.xml` aggregator:
+
+```powershell
+mvn -f lab10-pom.xml -DskipTests package
+```
+
+Run focused unit tests in Reporting Service:
+
+```powershell
+cd reporting-service
+.\mvnw.cmd -Dtest=ReportingServiceTest test
+```
+
+The other generated Spring Boot context tests require local infrastructure (Config Server,
+Eureka and databases). The 9/9 PowerShell result is an integration smoke test,
+not comprehensive unit or security coverage.
+
+AI database-wide totals are computed in SQL; up to 200 order records are passed
+as sample context to Ollama. If there are more than 200 orders, the model must
+not claim that an unlisted product or customer is absent from the database.
+
+The sample setup uses local services and trusted development databases. It is
+not configured for public production deployment. Protect the gateway with
+appropriate authorization and use separate read-only MySQL credentials for
+reporting and AI before deploying outside localhost.

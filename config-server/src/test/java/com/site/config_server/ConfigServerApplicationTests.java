@@ -3,11 +3,13 @@ package com.site.config_server;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
+@SpringBootTest(properties = {
+        "spring.profiles.active=native",
+        "spring.cloud.config.server.native.search-locations=classpath:/"
+})
 class ConfigServerApplicationTests {
 
-	@Test
-	void contextLoads() {
-	}
-
+    @Test
+    void contextLoads() {
+    }
 }
