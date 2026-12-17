@@ -1,4 +1,4 @@
-# Today's Lab — Spring Boot Actuator + Spring Boot Admin
+# Spring Boot Actuator + Spring Boot Admin
 
 This is a SEPARATE two-app demo, so it does not change the existing Lab 10 repository.
 
